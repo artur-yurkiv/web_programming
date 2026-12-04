@@ -1,0 +1,135 @@
+// 1. Змінні кольорів
+$primary-color: #1a4b8c;
+$secondary-color: #eef3f9;
+$text-color: #1f2937;
+
+// 2. Змінні розмірів шрифтів
+$font-size-base: 16px;
+$font-size-sm: 14px;
+$font-size-lg: 20px;
+$font-size-xl: 28px;
+
+// 3. Мапа брейкпоінтів (згідно з умовою завдання)
+$breakpoints: (
+  mobile: 576px,
+  tablet: 768px,
+  desktop: 1024px
+);
+
+// 4. Міксин для медіа-запитів
+@mixin respond-to($breakpoint) {
+  @if map-has-key($breakpoints, $breakpoint) {
+    $min-width: map-get($breakpoints, $breakpoint);
+    @media (min-width: $min-width) {
+      @content;
+    }
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: $font-size-base;
+  color: $text-color;
+  background-color: #ffffff;
+}
+
+.site-header {
+  background-color: $primary-color;
+  color: #ffffff;
+  padding: 12px 16px;
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .logo {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: $font-size-lg;
+    font-weight: bold;
+  }
+
+  .nav {
+    display: flex;
+    gap: 16px;
+
+    a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: $font-size-sm;
+    }
+  }
+
+  @include respond-to(tablet) {
+    .header-inner {
+      grid-template-columns: auto 1fr;
+    }
+
+    .nav {
+      justify-self: end;
+    }
+  }
+}
+
+.main-container {
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.section-title {
+  font-size: $font-size-xl;
+  color: $primary-color;
+  margin: 0 0 20px;
+}
+
+// Базовий стан для мобільних пристроїв (до 767px): 1 колонка
+.news-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+// Планшети (від 768px): 2 колонки (до 1023px перекриється правилом для desktop)
+@include respond-to(tablet) {
+  .news-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+// Десктоп (від 1024px): 4 колонки
+@include respond-to(desktop) {
+  .news-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+}
+
+.news-card {
+  background-color: $secondary-color;
+  border-radius: 8px;
+  padding: 16px;
+
+  &__title {
+    margin: 0 0 8px;
+    font-size: $font-size-lg;
+    color: $primary-color;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: $font-size-sm;
+    line-height: 1.5;
+  }
+}
